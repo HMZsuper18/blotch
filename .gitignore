@@ -5,6 +5,7 @@ app/build/
 core/build/
 net/build/
 local.properties
+keystore.properties
 .idea/
 *.apk
 *.aab

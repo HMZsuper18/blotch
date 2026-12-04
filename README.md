@@ -20,18 +20,18 @@ Blotch is a local multiplayer drawing and guessing game for Android. Everyone jo
 
 ## Requirements
 
-- Android 8.0 (API 26) or newer
+- Android 7.0 (API 24) or newer
 - Two or more Android devices on the same Wi-Fi network
 - Camera access only when scanning a QR invite
 - Android 17+ requires the local-network permission prompt to be accepted
 
 ## Install
 
-1. Download `Blotch-v1.0.0.apk` from [Releases](https://github.com/HMZsuper18/blotch/releases).
+1. Download `Blotch-v1.0.1.apk` from [Releases](https://github.com/HMZsuper18/blotch/releases).
 2. Allow installation from your browser or file manager when prompted.
 3. Install the same APK on every device that will play.
 
-The published APK is signed with the project's debug signing key for sideloading. Use your own release key before distributing through an app store.
+The published APK is signed with a release key. Existing installs signed with the old debug key must be uninstalled before installing this version.
 
 ## How to play
 
@@ -69,7 +69,16 @@ Build outputs:
 - Debug: `app/build/outputs/apk/debug/app-debug.apk`
 - Release: `app/build/outputs/apk/release/app-release.apk`
 
-The release build is currently signed with the debug signing config so the GitHub release APK is directly installable. Replace this with a dedicated release keystore for production distribution.
+To sign the release build, create a gitignored `keystore.properties` in the project root:
+
+```properties
+storeFile=/absolute/path/to/release.jks
+storePassword=YOUR_PASSWORD
+keyAlias=blotch
+keyPassword=YOUR_PASSWORD
+```
+
+Without it, the release build falls back to the debug signing config.
 
 ## Tests
 
